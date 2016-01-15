@@ -6,22 +6,22 @@ The main menu consists of links to "Home", "Upload" and "Experiments" pages.
 
 <img src="https://cloud.githubusercontent.com/assets/1525818/12359994/88c155c6-bbb5-11e5-87d0-35ef9e7ab9d7.png">
 
-- Home
+****Home
 
   This page contains information and a link to the github repository. 
 
-- Upload 
+****Upload 
 
   The upload page provides a form to create a new experiment.
   Experiment name and a zip file (contains labeled data) are required otherwise description and authors are possible fields.
 
   Read more about the labeled data format.
 
-- Experiments
+****Experiments
 
   Here you can find previews and links to all existing experiments.
 
-- Experiment page
+****Experiment page
 
   The Experiment page shows the image data as video and preload the cell family trees in the background.
   It's possible to click at the video to select cells. After a mitosis both parent and child cell will be selected.
