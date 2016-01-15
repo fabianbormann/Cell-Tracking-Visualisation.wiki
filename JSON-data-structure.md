@@ -7,12 +7,17 @@ mydata.zip
 
 - images/
     - contrast 1
-      frame001.png
-      frame002.png
-      ...
-      frameXYZ.png
+
+          frame001.png
+
+          frame002.png
+
+          ...
+
+          frameXYZ.png
     - contrast 2
-    ...
+
+      ...
     - contrast n
 
 - frames/
