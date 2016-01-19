@@ -25,24 +25,45 @@
     * experiments.js
 
         | Route                   | Method   | Function         | 
-        | :---------------------: |:--------:|:----------------:|
-        | /clear/database         | GET      |                  |
-        | /                       | GET      |                  |
-        | /:id                    | GET      |                  |
-        | /path/:path/:experiment | GET      |                  |
-        | /path/filter            | POST     |                  |
+        | :---------------------: |:--------:|:----------------|
+        | /clear/database         | GET      | Removes all Experiments, Paths and Properties models.                 |
+        | /                       | GET      | Renders the workspace.jade                |
+        | /:id                    | GET      | Renders the specific (id) experiment.jade            |
+        | /path/:path/:experiment | GET      | Returns a path from database matches with path and experiment id                 |
+        | /path/filter            | POST     | Applies a filter to all paths and return the filtered path id                 |
 
     * index.js
+
+        | Route                   | Method   | Function         | 
+        | :---------------------: |:--------:|:----------------|
+        | /        | GET  | Renders the title page (index.jade)|
+        | /upload  | GET  | Renders the upload.jade |
+        | /upload  | POST | Creates a new experiment and manages the uploaded data (organise folders and subfolders)  |
 - /views
     
     * layout.jade
+    
+    The layout.jade contains the basic structure and the menu. Every other jade file use the `extends layout`
+    line to extend the layout file. The line `block content` append the code below to the content block in the     
+    layout.jade.
 
     * experiment.jade
 
+    This file holds the experiment video frame, menu, toolbar and filter.
+    All settings will be forwarded by /experiments/:id route.
+
     * index.jade
+
+    index.jade is the title page and provides basic information.
 
     * info.jade
 
+    This file is only rendered if a upload finished successful. 
+
     * upload.jade
 
+    upload.jade provides the user upload form.
+
     * workspace.jade
+
+    Renders a list of links to all experiments.
