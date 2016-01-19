@@ -3,7 +3,7 @@
 The upload function expect a special data structure to build an
 internal MongoDB model.
 
-mydata.zip
+###mydata.zip
 ***
 
 - images/
@@ -38,7 +38,7 @@ mydata.zip
 - pathsProperties.json
 
 ***
-frameXYZ.json
+####frameXYZ.json
 
 <pre><code>
 {
