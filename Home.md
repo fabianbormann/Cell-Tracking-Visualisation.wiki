@@ -34,6 +34,6 @@ The main menu consists of links to "Home", "Upload" and "Experiments" pages.
   
 ## Development guide
 
-The developer documentation guide describes the file structure, json input formats and the express routes.
+The [[developer documentation|Development-Guide]] guide describes the [[file structure|JSON-data-structure]], json input formats and the express routes.
 
  
