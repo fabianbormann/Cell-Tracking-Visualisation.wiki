@@ -144,3 +144,32 @@ internal MongoDB model.
   }
 }
 ```
+
+####paths.json
+***
+```javascript
+{
+    "paths": [
+        {
+            "id": Number,
+            "predecessors": [Array(Number)],   // Predecessors ids [] is possible
+            "successors": [Array(Number)],     // Successors ids [] is possible
+            "cells": [                         // Cell list containing objects holding frame and cell id
+                {
+                    "cellid": Number,
+                    "frameid": Number
+                },
+                {
+                    "cellid": Number,
+                    "frameid": Number
+                },
+                {
+                    ....
+                }
+            ]
+        },
+        { 
+            ... 
+        }
+}
+```
