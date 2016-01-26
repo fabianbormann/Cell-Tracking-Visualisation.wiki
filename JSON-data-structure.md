@@ -173,3 +173,35 @@ internal MongoDB model.
         }
 }
 ```
+
+####paths.json
+***
+```javascript
+{
+    "paths": [
+        {
+            "length": Number,
+            "edist": Number,        // euclidean distance
+            "adist": Number,        // algebraic distance
+            "msd": Array(Number),   // mean square displacement
+            "angle": Number,
+            "speed": Array(Number),
+            "meanspeed": Number,
+            "directness": Number,
+            "fmi": Array(Number),
+            "displacement": Array(Number),
+            "flags": Array(Number),
+            "coordinates": [{         // Array of cell centroids position
+                    "y": Number,
+                    "x": Number
+                 },
+                 {
+                     ...
+                 }
+            ]
+        },
+        { 
+            ... 
+        }
+}
+```
