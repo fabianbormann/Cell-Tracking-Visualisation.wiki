@@ -38,7 +38,7 @@ internal MongoDB model.
 ***
 ####frameXYZ.json
 
-<pre><code>
+```javascript
 {
   "id": (Number), 
   "number_of_objects": (Number), 
@@ -78,4 +78,70 @@ internal MongoDB model.
    ...
   ]
 } 
-</code></pre>
+```
+
+####experiment.json
+***
+```javascript
+{
+  "experiment":{
+    "date":"dd-mm-yyyy",
+    "tracks": (Number),
+    "number_of_objects": (Number),
+    "frames": (Number),
+    "resolution":{
+      "y": (Number),
+      "x": (Number),
+      "z": (Number)
+    },
+    "framesize":{
+      "y": (Number),
+      "x": (Number),
+      "z":0 // currently only z: 0 is supported
+    },
+    "flagnames":[
+      "validated",
+      "corrected",
+      "begin",
+      "border_begin",
+      "lost_begin",
+      "end",
+      "border_end",
+      "lost_end",
+      "mitosis_candidate",
+      "mitosis",
+      "death",
+      "merged"
+    ]
+  }
+}
+```
+
+####adjacencylist.json
+***
+```javascript
+{
+{
+  "0": {
+    "suc": [Array(Number)], // successors = children (mostly 2) 
+    "pre": [Array(Number)]  // predecessor = parents (mostly 1 but [] is also possible)
+  },
+  "1": {
+    "suc": [Array(Number)],
+    "pre": [Array(Number)]
+  },
+  "2": {
+    "suc": [Array(Number)],
+    "pre": [Array(Number)]
+  },
+
+  {
+      ...
+  },
+
+  "n": {
+    "suc": [Array(Number)],
+    "pre": [Array(Number)] 
+  }
+}
+```
