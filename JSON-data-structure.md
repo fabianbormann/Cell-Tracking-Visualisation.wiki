@@ -174,7 +174,11 @@ internal MongoDB model.
 }
 ```
 
-####paths.json
+####pathsProperties.json
+
+Path properties are used to get cell trees by apply a filter like ```meanspeed < 1```
+[The implementation](https://github.com/fabianbormann/Cell-Tracking-Visualisation/blob/master/routes/experiments.js#L65) of the filter function is a simple mongodb query.
+ 
 ***
 ```javascript
 {
