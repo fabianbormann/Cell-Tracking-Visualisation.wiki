@@ -121,7 +121,6 @@ internal MongoDB model.
 ***
 ```javascript
 {
-{
   "0": {
     "suc": [Array(Number)], // successors = children (mostly 2) 
     "pre": [Array(Number)]  // predecessor = parents (mostly 1 but [] is also possible)
