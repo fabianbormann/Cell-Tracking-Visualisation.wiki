@@ -6,12 +6,12 @@
 
 - Read the wiki to understand the directory structure
 
-- Fork the Cell-Tracking-Visualization [Repository on GitHub](https://github.com/fabianbormann/Cell-Tracking-Visualization/)
+- Fork the Cell-Tracking-Visualization [Repository on GitHub](https://github.com/fabianbormann/Cell-Tracking-Visualisation/)
 
-- Clone your own fork of Cell-Tracking-Visualization locally
+- Clone your own fork of Cell-Tracking-Visualisation locally
 ```bash
 cd ~/yourWorkspace
-git clone https://github.com/[[ your username ]]/Cell-Tracking-Visualization/
+git clone https://github.com/[[ your username ]]/Cell-Tracking-Visualisation/
 npm install
 ```
 ## Task description
