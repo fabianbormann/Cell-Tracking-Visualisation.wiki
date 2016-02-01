@@ -174,4 +174,40 @@ this.colorizePath = function(id, color) {
 }
 ```
 
-Now the code run without an error, but we need to fill the function with some functionality.
+Now the code run without an error, but we need to fill the function with some functionality. We don't have to create everything new look at the existing functions and try to reuse them.
+
+```javascript
+this.colorizePath = function(id, color) {
+    var predecessors = getAllPredecessors(id);
+    var pathCells = [];
+    
+    $.each(predecessors, function(key, predecessor) {
+        var completeTree = getFutureCells(getCachedPath(predecessor), self.getFrameId());
+        pathCells = pathCells.concat(completeTree);
+    });
+
+    $.each(pathCells.unique(), function(key, cell) {
+        selectedCells.push(cell);
+        selectedCellsColor.push([cell, color]);
+        drawMask(cell);
+    })
+}
+```
+
+This function is very similar to the ```this.selectPath``` function. But it does not need to handle a click to get the path because it expects a path in it's parameters and it use a color parameter to color the cells and not the selectionColor variable.
+
+That's it we are finished with the implementation of our new feature.
+
+### Last but not least
+
+- Push your local changes to your GitHub repository
+
+```bash
+git add --all 
+git commit -m "add my new feature"
+git push
+```
+
+- Create a pull request
+
+Login to your github account and go to the repository. Click on the green "New pull request" button and create a pull request, so that your feature can be merged into the main repository.
