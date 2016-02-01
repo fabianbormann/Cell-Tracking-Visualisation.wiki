@@ -37,7 +37,7 @@ nodemon app.js
 
 ### Get the trees 
 
-To collect all trees, you need to expand the REST-API to a function which expects a array of cell ids and returns the depth of its tree.
+You need to expand the REST-API to a function which returns an array contains the id and depth of all trees.
 
 So you have to open the ./routes/experiment.js file which contains all functions associated with the experiment view. Scroll down the line 
 
@@ -53,4 +53,40 @@ router.post('/get/depth', function(req, res) {
 });
 ```
 
-This empty function is now bond to /experiments/get/depth ```(Method == POST)```  and it's parameters are the incoming **req**uest and it's **res**ponse
+This empty function is now bond to ```http://localhost:3000/experiments/get/depth``` ```(Method == POST)```  and it's parameters are the incoming **req**uest and it's own **res**ponse.
+
+The database models can be found in the ```./models``` folder. The ```Property.js``` file holds the definition of the path properties in the database.
+
+```javascript
+var propertySchema = mongoose.Schema({
+    path_id: String,
+    experiment_id: String, 
+    length: Number, 
+    edist: Number, 
+    adist: Number, 
+    msd: [Number],
+    angle: Number, 
+    speed: [Number],
+    meanspeed: Number, 
+    directness: Number, 
+    fmi: [Number], 
+    displacement: [Number], 
+    flags: [Number], 
+    coordinates: Array,
+});
+``` 
+
+We want to get all properties, but only the path_id and it's length are important for our application case.
+So we need to add the following code:
+
+```javascript
+router.post('/get/depth', function(req, res) {
+	Property.find({}, {path_id : 1, length: 1}, function(error, paths) {
+        if(err) {
+            throw err;
+        res.send(paths);
+    });
+})
+```  
+
+```Property.find({}, {path_id : 1, length: 1}, function(error, paths) { ... } );``` will find all properties because the first parameter (limitations) is an empty object. But it will only returns the keys ```path_id``` and ```length``` (defined with the second parameter) and after that the callback function will be executed.
