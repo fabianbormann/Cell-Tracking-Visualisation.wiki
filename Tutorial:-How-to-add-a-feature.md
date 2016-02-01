@@ -152,8 +152,11 @@ $('#applyDepthColor').click(function() {
     $.post( "/get/depth", function( paths ) {
         longestPath = Math.max.apply(Math, paths.map(function(path){return path.length;}))
         paths.forEach(function(path) {
-           tracking.colorizePath(path.path_id, path.length/longestPath); 
+           color = "#0000"+Math.round((path.length/longestPath)*255).toString(16);
+           tracking.colorizePath(path.path_id, color); 
         });
     });
 });
 ```
+
+This will call the colorizePath function in the tracking module with the parameters path_id and a color value between #000000 (black) and #0000ff (blue) depends on the relative path length. 
