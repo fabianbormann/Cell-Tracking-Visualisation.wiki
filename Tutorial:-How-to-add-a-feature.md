@@ -159,4 +159,19 @@ $('#applyDepthColor').click(function() {
 });
 ```
 
-This will call the colorizePath function in the tracking module with the parameters path_id and a color value between #000000 (black) and #0000ff (blue) depends on the relative path length. 
+This will call the colorizePath function in the tracking module with the parameters path_id and a color value between ```#000000 // black``` and ```#0000ff // blue``` depends on the relative path length. 
+
+You will noticed if you click on the button, that the tracking.colorizePath function does not exists - for now.
+But you can add it simply by open the file ```tracking.js``` located in ```./public/js/```.
+
+This is an object oriented JavaScript module. Yes - it is possible to do some OOP with JavaScript. If you are not familiar with OOP in JavaScript you can read the (tutorial on developer.mozilla.org)[https://developer.mozilla.org/de/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript] and come back later. 
+
+All functions beginning with ```this.``` are public. So we need to add a new function near by the other ```this.``` functions in the file like:
+
+```javascript
+this.colorizePath = function(id, color) {
+
+}
+```
+
+Now the code run without an error, but we need to fill the function with some functionality.
