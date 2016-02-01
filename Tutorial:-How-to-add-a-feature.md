@@ -202,7 +202,7 @@ That's it we are finished with the implementation of our new feature.
 
 - Push your local changes to your GitHub repository
 
-```bash
+    ```bash
 git add --all 
 git commit -m "add my new feature"
 git push
@@ -210,4 +210,4 @@ git push
 
 - Create a pull request
 
-Login to your github account and go to the repository. Click on the green "New pull request" button and create a pull request, so that your feature can be merged into the main repository.
+  Login to your github account and go to the repository. Click on the green "New pull request" button and create a pull request, so that your feature can be merged into the main repository.
