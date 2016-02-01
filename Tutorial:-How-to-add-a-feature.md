@@ -39,7 +39,7 @@ nodemon app.js
 
 You need to expand the REST-API to a function which returns an array contains the id and depth of all trees.
 
-So you have to open the ./routes/experiment.js file which contains all functions associated with the experiment view. Scroll down the line 
+So you have to open the ./routes/experiment.js file which contains all functions associated with the experiment view. Scroll down to the line 
 
 ```javascript 
 module.exports = router;
