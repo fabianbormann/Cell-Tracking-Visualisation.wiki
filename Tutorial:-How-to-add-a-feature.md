@@ -145,4 +145,15 @@ $('#applyDepthColor').click(function() {
 });
 ```
 
-This will add the defined function to the button click listener. In this function we're using jquery.post to generate an ajax request to call our new server function at ```/get/depth``` the response is used as input for the callback function and holds the path_ids and it's depths as an array.
+This will add the defined function to the button click listener. In this function we're using jquery.post to generate an ajax request to call our new server function at ```/get/depth``` the response is used as input for the callback function and holds the path_ids and it's depths as an array. Now we want to apply the color to all paths visible in this frame.
+
+```javascript
+$('#applyDepthColor').click(function() {
+    $.post( "/get/depth", function( paths ) {
+        longestPath = Math.max.apply(Math, paths.map(function(path){return path.length;}))
+        paths.forEach(function(path) {
+           tracking.colorizePath(path.path_id, path.length/longestPath); 
+        });
+    });
+});
+```
