@@ -121,3 +121,28 @@ In the block scroll to the button and you will find:
 This is the green large button with the add sign and the description "Add Filter" in the bottom of the right "Filter" menu. This project uses [Semantic.ui](http://semantic-ui.com/elements/button.html) as CSS Framework to keep the code readable. 
 
 Now we want to add a new blue button with a paint brush icon and the description "Apply Depth Color". To access the button later you have to add an id like ```#applyDepthColor``` the complete [icon set](http://semantic-ui.com/elements/icon.html) can also be found on semantic-ui.com.
+
+Add the code below the green button, but pay attention to the indentations.
+
+```jade
+#addFilter.ui.green.down.large.button
+  i.add.sign.icon
+  | Add Filter
+#applyDepthColor.ui.blue.down.large.button
+  i.paint.brush.icon
+  | Apply Depth Color
+```
+
+That's it. If you refresh your page you will see the new button.
+
+Now we need to add the click function. Therefore you need to scroll up in the file and goto the block "scripts" somewhere in the ```$( document ).ready(function() { ... }``` you can place the following code:
+
+```javascript
+$('#applyDepthColor').click(function() {
+    $.post( "/get/depth", function( paths ) {
+          
+    });
+});
+```
+
+This will add the defined function to the button click listener. In this function we're using jquery.post to generate an ajax request to call our new server function at ```/get/depth``` the response is used as input for the callback function and holds the path_ids and it's depths as an array.
