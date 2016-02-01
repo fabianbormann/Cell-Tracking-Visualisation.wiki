@@ -95,7 +95,9 @@ For more information about the mongoDB syntax please visit [mongodb.org](https:/
 ### Get the trees (front end)
 
 Now we will implement a Button to use our new feature and handle the returned data to color the cells.
-Everything which have to do with front end are placed in the ./views directory. So open the ```experiment.jade``` which extends the ```layout.jade``` and contains all html elements visible at ```http://localhost:3000/experiments/[[ experiment_id ]]```. Jade is a language that improves the readability and minimizes the size of a html document. It removes the classic tags (open and close) and works via indentations like Python. It uses the jquery like access syntax for ids and classes. For example the code:
+Everything which have to do with front end are placed in the ./views directory. So open the ```experiment.jade``` which extends the ```layout.jade``` and contains all html elements visible at ```http://localhost:3000/experiments/[[ experiment_id ]]```. 
+
+Jade is a language that improves the readability and minimizes the size of a html document. It removes the classic tags (open and close) and works via indentations like Python. It uses the jquery like access syntax for ids and classes. For example the code:
 ```jade
 h1#headline.red hello
 ```
@@ -105,3 +107,17 @@ is rendered to
    hello
 </h1>
 ```
+
+You can find all about jade at [jade-lang.com](http://jade-lang.com/) or convert html to jade at [html2jade.org](http://html2jade.org/).
+
+In the block scroll to the button and you will find:
+
+```jade
+#addFilter.ui.green.down.large.button
+  i.add.sign.icon
+  | Add Filter
+```
+
+This is the green large button with the add sign and the description "Add Filter" in the bottom of the right "Filter" menu. This project uses [Semantic.ui](http://semantic-ui.com/elements/button.html) as CSS Framework to keep the code readable. 
+
+Now we want to add a new blue button with a paint brush icon and the description "Apply Depth Color". To access the button later you have to add an id like ```#applyDepthColor``` the complete [icon set](http://semantic-ui.com/elements/icon.html) can also be found on semantic-ui.com.
