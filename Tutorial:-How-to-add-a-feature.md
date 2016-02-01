@@ -35,7 +35,7 @@ Now just start the server by calling
 nodemon app.js
 ```
 
-### Get the trees 
+### Get the trees (back end)
 
 You need to expand the REST-API to a function which returns an array contains the id and depth of all trees.
 
@@ -89,4 +89,19 @@ router.post('/get/depth', function(req, res) {
 })
 ```  
 
-```Property.find({}, {path_id : 1, length: 1}, function(error, paths) { ... } );``` will find all properties because the first parameter (limitations) is an empty object. But it will only returns the keys ```path_id``` and ```length``` (defined with the second parameter) and after that the callback function will be executed.
+The function ```Property.find({}, {path_id : 1, length: 1}, function(error, paths) { ... } );``` will find all properties because the first parameter (limitations) is an empty object. But it will only returns the keys ```path_id``` and ```length``` (defined with the second parameter) and after that the callback function will be executed.
+For more information about the mongoDB syntax please visit [mongodb.org](https://docs.mongodb.org/manual/reference/method/db.collection.find/). An finally the paths and it's depth will be returned with the response. So we finished the back end "work".
+
+### Get the trees (front end)
+
+Now we will implement a Button to use our new feature and handle the returned data to color the cells.
+Everything which have to do with front end are placed in the ./views directory. So open the ```experiment.jade``` which extends the ```layout.jade``` and contains all html elements visible at ```http://localhost:3000/experiments/[[ experiment_id ]]```. Jade is a language that improves the readability and minimizes the size of a html document. It removes the classic tags (open and close) and works via indentations like Python. It uses the jquery like access syntax for ids and classes. For example the code:
+```jade
+h1#headline.red hello
+```
+is rendered to 
+```html
+<h1 id="headline" class="red">
+   hello
+</h1>
+```
